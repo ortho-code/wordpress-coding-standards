@@ -13,3 +13,4 @@ Records are numbered by the date of the decision, so a new one takes the number 
 | [0006](0006-composer-plugins-are-allowed-by-the-consumer.md) | 2026-12-23 | Composer plugins are allowed by the consumer |
 | [0007](0007-the-rule-set-name-is-written-out.md) | 2026-12-23 | The php-cs-fixer set's name is written out in the standard |
 | [0008](0008-class-names-follow-wordpress-style.md) | 2026-12-23 | Class names follow WordPress style |
+| [0009](0009-what-adoption-costs-measured.md) | 2026-12-23 | What adoption costs, measured on the first three consumers |
