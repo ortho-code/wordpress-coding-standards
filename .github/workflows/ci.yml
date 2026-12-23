@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  checks:
+    runs-on: ubuntu-26.04
+    steps:
+      - id: checkout
+        uses: actions/checkout@v7
+      - id: setup-php
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - id: install
+        uses: ramsey/composer-install@v4
+      - id: checks
+        run: composer app-checks-extended
+      - id: tests
+        run: composer app-tests
+  # A library has no lock its consumers install, so the tests also run against the lowest versions its constraints allow.
+  lowest:
+    runs-on: ubuntu-26.04
+    steps:
+      - id: checkout
+        uses: actions/checkout@v7
+      - id: setup-php
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - id: install
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: lowest
+      - id: tests
+        run: composer app-tests
