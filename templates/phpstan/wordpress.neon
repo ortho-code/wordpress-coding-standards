@@ -1,0 +1,4 @@
+# What code WordPress loads adds: WP-CLI defines WP_CLI as true when it runs, and WordPress leaves it undefined otherwise.
+parameters:
+  dynamicConstantNames:
+    - WP_CLI

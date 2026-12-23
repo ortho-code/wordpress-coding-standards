@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="OrthoCode WordPress package">
+    <description>What a library in WordPress style switches off on top of the shared rules, referenced after them.</description>
+
+    <!-- A library runs outside WordPress, where neither its functions nor its filesystem API is loaded. -->
+    <rule ref="WordPress.WP.AlternativeFunctions">
+        <exclude-pattern>*</exclude-pattern>
+    </rule>
+</ruleset>

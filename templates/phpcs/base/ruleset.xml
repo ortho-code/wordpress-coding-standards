@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="OrthoCode WordPress">
+    <description>OrthoCode's phpcs rules for code in WordPress style, referenced by a project's own phpcs config, which keeps its files, its text domain and its prefixes.</description>
+
+    <!-- No config elements here: phpcs applies an included ruleset's config after the project's own, so one set here would override the project's. -->
+
+    <rule ref="WordPress-Extra"/>
+
+    <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes">
+        <properties>
+            <property name="linesCountBeforeDeclare" value="1"/>
+            <property name="linesCountAfterDeclare" value="1"/>
+            <property name="spacesCountAroundEqualsSign" value="0"/>
+        </properties>
+    </rule>
+
+    <!-- A namespace is spelled as the code spells it, Wordpress included. -->
+    <rule ref="WordPress.WP.CapitalPDangit">
+        <exclude name="WordPress.WP.CapitalPDangit.MisspelledNamespaceName"/>
+    </rule>
+
+    <rule ref="Generic.Commenting.Todo">
+        <exclude name="Generic.Commenting.Todo.TaskFound"/>
+    </rule>
+
+    <rule ref="Squiz.PHP.CommentedOutCode">
+        <exclude name="Squiz.PHP.CommentedOutCode.Found"/>
+    </rule>
+</ruleset>

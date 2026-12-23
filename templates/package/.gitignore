@@ -1,0 +1,7 @@
+/vendor/
+# A library's lock has no effect on its consumers, whose own lock decides what they install.
+/composer.lock
+.phpunit.result.cache
+.php-cs-fixer.cache
+.idea/
+.DS_Store

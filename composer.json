@@ -1,0 +1,93 @@
+{
+  "name": "ortho-code/wordpress-coding-standards",
+  "description": "OrthoCode's coding standards for WordPress plugins, themes and libraries, distributed with standards-sync",
+  "type": "library",
+  "keywords": [
+    "coding-standards",
+    "code-quality",
+    "config-sync",
+    "standards",
+    "wordpress"
+  ],
+  "license": "MIT",
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "require": {
+    "php": "^8.5",
+    "ortho-code/standards-sync": "^0.5"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
+    },
+    "preferred-install": {
+      "*": "dist"
+    },
+    "sort-packages": true
+  },
+  "autoload": {
+    "classmap": [
+      "src/"
+    ]
+  },
+  "autoload-dev": {
+    "classmap": [
+      "tests/"
+    ]
+  },
+  "require-dev": {
+    "armin/editorconfig-cli": "^2.1",
+    "friendsofphp/php-cs-fixer": "^3.91",
+    "tareq1988/wp-php-cs-fixer": "^1.0",
+    "wp-coding-standards/wpcs": "^3.4",
+    "slevomat/coding-standard": "^8.22",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^9.6"
+  },
+  "scripts": {
+    "app-ec": [
+      "ec --finder-config templates/ec-finder.php"
+    ],
+    "app-ec-fix": [
+      "ec --finder-config templates/ec-finder.php --fix"
+    ],
+    "app-csfixer": [
+      "php-cs-fixer fix --dry-run --diff"
+    ],
+    "app-csfixer-fix": [
+      "php-cs-fixer fix --diff"
+    ],
+    "app-phpcs": [
+      "phpcs --error-severity=1 --warning-severity=3 -s"
+    ],
+    "app-phpcs-fix": [
+      "phpcbf"
+    ],
+    "app-phpstan": [
+      "phpstan analyse --memory-limit=1G"
+    ],
+    "app-sync": [
+      "standards-sync sync"
+    ],
+    "app-sync-check": [
+      "standards-sync sync --check"
+    ],
+    "app-outdated": [
+      "@composer outdated --strict"
+    ],
+    "app-checks": [
+      "@app-sync-check",
+      "@app-ec",
+      "@app-csfixer",
+      "@app-phpcs"
+    ],
+    "app-checks-extended": [
+      "@app-checks",
+      "@app-phpstan"
+    ],
+    "app-tests": [
+      "phpunit"
+    ]
+  }
+}

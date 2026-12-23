@@ -1,0 +1,75 @@
+{
+    "_readme": [
+        "Written by standards-sync: the entries the standards declared at the last sync, so the next sync can retract any they stop declaring.",
+        "Commit this file; do not edit it."
+    ],
+    "files": {
+        ".php-cs-fixer.dist.php": {
+            "registerCustomFixers": [
+                "WeDevs\\Fixer\\SpaceInsideParenthesisFixer"
+            ],
+            "registerCustomRuleSets": [
+                "OrthoCode\\WordPressCodingStandards\\PhpCsFixer\\WordPress_Rule_Set"
+            ],
+            "setRules": [
+                "@OrthoCode/WordPress"
+            ]
+        },
+        "composer.json": {
+            "scripts.app-checks": [
+                "@app-sync-check",
+                "@app-ec",
+                "@app-csfixer",
+                "@app-phpcs"
+            ],
+            "scripts.app-checks-extended": [
+                "@app-checks",
+                "@app-phpstan"
+            ],
+            "scripts.app-csfixer": [
+                "php-cs-fixer fix --dry-run --diff"
+            ],
+            "scripts.app-csfixer-fix": [
+                "php-cs-fixer fix --diff"
+            ],
+            "scripts.app-ec": [
+                "ec --finder-config templates/ec-finder.php"
+            ],
+            "scripts.app-ec-fix": [
+                "ec --finder-config templates/ec-finder.php --fix"
+            ],
+            "scripts.app-outdated": [
+                "@composer outdated --strict"
+            ],
+            "scripts.app-phpcs": [
+                "phpcs --error-severity=1 --warning-severity=3 -s"
+            ],
+            "scripts.app-phpcs-fix": [
+                "phpcbf"
+            ],
+            "scripts.app-phpstan": [
+                "phpstan analyse --memory-limit=1G"
+            ],
+            "scripts.app-sync": [
+                "standards-sync sync"
+            ],
+            "scripts.app-sync-check": [
+                "standards-sync sync --check"
+            ],
+            "scripts.app-tests": [
+                "phpunit"
+            ]
+        },
+        "phpcs.xml": {
+            "rule": [
+                "./templates/phpcs/base/ruleset.xml",
+                "./templates/phpcs/package/ruleset.xml"
+            ]
+        },
+        "phpstan.neon": {
+            "includes": [
+                "templates/phpstan/base.neon"
+            ]
+        }
+    }
+}

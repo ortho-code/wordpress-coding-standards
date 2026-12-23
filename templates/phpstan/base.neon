@@ -1,0 +1,3 @@
+# The shared PHPStan settings, imported by the consumer's own config, which keeps its paths and its PHP version range.
+parameters:
+  level: 6
