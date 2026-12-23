@@ -60,7 +60,11 @@ Your config keeps its files, and sets your text domain, your prefixes and `minim
 Composer runs a plugin only when your `allow-plugins` names it, and this standard does not grant that permission for you.
 Allow `dealerdirect/phpcodesniffer-composer-installer`, which tells phpcs where the WordPress and slevomat sniffs are, and in a plugin or theme `phpstan/extension-installer`.
 
+Before the first sync, make your php-cs-fixer config one the sync can manage: one chain on a new `Config`, in which a `setRules()` call takes a multi-line `[ … ]` array, never a variable or an `array( … )`.
+A config that builds the WordPress rules itself deletes them together with its `setRules()` call: `@OrthoCode/WordPress` holds them, and the sync writes a call of its own.
+
 After the first sync, review your composer scripts: a script you already had keeps your own command after the standard's, so a tool can run twice until you delete your line.
+That is seven scripts in a plugin or theme, and eight in a library, which also gets `app-tests`.
 
 The standard requires PHP 8.5, the engine's own floor.
 

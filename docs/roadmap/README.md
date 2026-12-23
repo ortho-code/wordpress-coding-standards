@@ -1,6 +1,7 @@
 # Roadmap
 
 What is ahead for the standard, one file per item with the trigger that reopens it.
+A finished item moves to [done/](done/README.md) with its line.
 
 ## Open now
 
@@ -9,5 +10,4 @@ What is ahead for the standard, one file per item with the trigger that reopens 
 - [0003](0003-a-created-phpstan-config-is-tab-indented.md) A created PHPStan config is tab-indented
 - [0004](0004-the-synced-php-cs-fixer-calls-are-not-in-wordpress-style.md) The synced php-cs-fixer calls are not in WordPress style
 - [0005](0005-renovate-on-this-repository.md) Renovate on this repository
-- [0006](0006-adopting-takes-more-than-the-readme-says.md) Adopting takes more than the README says
 - [0007](0007-the-shared-phpstan-level-is-never-read.md) The shared PHPStan level is never read
